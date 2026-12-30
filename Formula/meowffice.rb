@@ -5,15 +5,15 @@
 class Meowffice < Formula
   desc "Pixel cat office for the AI coding agents running in your tmux sessions"
   homepage "https://github.com/homofuturuslab/meowffice"
-  url "https://github.com/homofuturuslab/meowffice/archive/refs/tags/v0.4.1.tar.gz"
-  sha256 "0a5e4c3420c5210fd00f32d7d9f6ae7fb4af603bca219ee25748d24f01bcb329"
+  url "https://github.com/homofuturuslab/meowffice/archive/refs/tags/v2.0.0.tar.gz"
+  sha256 "0c6d419a828c67f0d27fae64680a8db3f9d098af6ed30ce100736bd0a20de7c4"
   license "MIT"
 
   depends_on "python@3.13"
   depends_on "tmux"
 
   def install
-    libexec.install Dir["*.py"], "web", "office.example.json", "AGENT_GUIDE.md"
+    libexec.install Dir["*.py"], "web", "meoworld", "office.example.json", "AGENT_GUIDE.md"
     py = Formula["python@3.13"].opt_bin/"python3.13"
     (bin/"meowffice").write <<~SH
       #!/bin/bash
